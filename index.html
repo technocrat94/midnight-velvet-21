@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Noto+Serif+TC:wght@400;600;900&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- PeerJS for zero-server WebRTC P2P remote multiplayer -->
-  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- MQTT over WSS for reliable cross-continent (TW <-> ES) cloud relay multiplayer -->
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
   <!-- Canvas Confetti for celebratory climax -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
@@ -1303,7 +1303,7 @@
         brand: "MIDNIGHT 21",
         lobbySub: "Sensual Blackjack For Lovers",
         lobbyTitle: "午夜魅影・情趣 21 點",
-        lobbyDesc: "專為情侶設計的微醺博弈遊戲。輸家必須在「褪下一件裝備」與「執行火辣指令」中抉擇。支持遠距離一鍵連線，隨時隨地開啟兩人秘密時光。",
+        lobbyDesc: "專為遠距離情侶設計的微醺博弈遊戲。下注越多越火辣，還有低機率觸發驚喜褪裳！採用跨國雲端即時連線，台灣與西班牙都能一秒入房同步。",
         labelNickname: "你的暱稱 / 稱呼",
         labelAvatar: "選擇你的代表符號",
         btnCreate: "創建愛巢 (當房主)",
@@ -1311,14 +1311,14 @@
         btnSolo: "💖 單機同機 / 練習模式 (兩人輪流拿手機)",
         shareHint: "把這組代碼發給伴侶，或直接複製甜蜜專屬連結：",
         btnCopyLink: "📋 複製專屬甜蜜連結",
-        waitPartner: "⏳ 正在等待另一半連線進房...",
+        waitPartner: "⏳ 正在等待另一半連線進房（切去傳訊息回來會自動重連）...",
         joinInputLabel: "請輸入伴侶給你的 6 碼房間代碼：",
         joinInputPlaceholder: "例如：882341",
         btnConfirmJoin: "進入甜蜜房間 💋",
         nicknameDefault: "達令",
         oppNicknameDefault: "伴侶",
-        roleDealer: "莊家",
-        rolePlayer: "閒家",
+        roleDealer: "伴侶",
+        rolePlayer: "我",
         wearLabel: "裝備:",
         selectBet: "選擇下注籌碼：",
         currentBet: "當前下注：",
@@ -1334,19 +1334,25 @@
         btnRules: "📜 規則",
         statusOffline: "單機準備中",
         statusConnecting: "連線雲端中...",
+        statusReconnecting: "🔄 雲端重連中...",
         statusRoomWaiting: "房號：%code% (等待加入)",
         statusConnected: "❤️ 兩人已連線",
-        statusDisconnected: "💔 對方已斷線",
+        statusDisconnected: "💔 連線中斷，嘗試重連中",
         statusSolo: "💖 兩人同機模式",
         toastAudioOn: "🔊 音效已開啟",
         toastAudioOff: "🔇 已靜音",
         toastCopied: "📋 專屬甜蜜連結已複製！快發給伴侶吧！",
+        toastInvalidCode: "⚠️ 請輸入有效的 6 碼房間代碼",
+        toastBrokerFail: "⚠️ 主線路連線較慢，自動切換備用跨國線路...",
+        toastNetError: "❌ 無法連上雲端伺服器，請確認網路後再試一次",
+        toastOpponentDone: "✨ 對方已確認執行完畢，準備下一局！",
         toastHeartbeatSent: "💓 已向另一半發射心跳電波！",
         toastHeartbeatRecv: "💓 感受到了！%name% 向你傳送了劇烈心跳！",
-        bannerBetting: "✨ 請下注心跳籌碼，或點擊開始發牌 ✨",
+        bannerBetting: "✨ 請下注心跳籌碼，任一方點擊即可開始發牌 ✨",
         bannerMyTurn: "🎲 你的回合：請選擇【要牌】或【停牌】",
         bannerOppTurn: "⏳ 等待 %name% 行動中...",
         bannerBust: "💥 爆牌了！總分超過 21 點！",
+        bannerOppBust: "🎉 %name% 爆牌了！你贏得本局！",
         bannerBlackjackWin: "👑 BLACKJACK 王牌爆擊！贏得絕對特權！",
         bannerBlackjackLose: "👑 %name% 達成 BLACKJACK 王牌爆擊！",
         bannerWin: "🎉 你以 %my% 點擊敗 %opp% 點獲勝！",
@@ -1373,7 +1379,7 @@
         brand: "MEDIANOCHE 21",
         lobbySub: "Blackjack Sensual para Parejas",
         lobbyTitle: "Medianoche 21・Juego Sensual",
-        lobbyDesc: "Un juego de cartas íntimo y seductor para parejas. Quien pierde debe elegir entre quitarse una prenda o cumplir un atrevido reto erótico. Conexión a distancia en un clic.",
+        lobbyDesc: "Un juego de cartas íntimo y seductor para parejas a distancia. Cuanto más apuestas, más atrevido el reto, ¡con sorpresa aleatoria de despojo! Conexión global estable entre España y Taiwán.",
         labelNickname: "Tu apodo sensual",
         labelAvatar: "Elige tu avatar",
         btnCreate: "Crear Nido de Amor (Anfitrión)",
@@ -1381,14 +1387,14 @@
         btnSolo: "💖 Modo Local / En el mismo móvil (Turnos)",
         shareHint: "Envía este código a tu pareja o copia el enlace íntimo:",
         btnCopyLink: "📋 Copiar Enlace Íntimo",
-        waitPartner: "⏳ Esperando a que tu amor se conecte...",
+        waitPartner: "⏳ Esperando a tu amor (se reconecta automático si cambias de app)...",
         joinInputLabel: "Introduce el código de 6 dígitos de tu pareja:",
         joinInputPlaceholder: "Ejemplo: 882341",
         btnConfirmJoin: "Entrar a la Sala 💋",
         nicknameDefault: "Cariño",
         oppNicknameDefault: "Mi Amor",
-        roleDealer: "Crupier",
-        rolePlayer: "Jugador",
+        roleDealer: "Pareja",
+        rolePlayer: "Tú",
         wearLabel: "Prendas:",
         selectBet: "Elegir apuesta:",
         currentBet: "Apuesta actual:",
@@ -1403,20 +1409,26 @@
         btnTutorial: "📖 Tutorial",
         btnRules: "📜 Reglas",
         statusOffline: "Preparando juego local",
-        statusConnecting: "Conectando al servidor...",
+        statusConnecting: "Conectando a la nube...",
+        statusReconnecting: "🔄 Reconectando...",
         statusRoomWaiting: "Sala: %code% (Esperando)",
         statusConnected: "❤️ Pareja conectada",
-        statusDisconnected: "💔 Tu pareja se ha desconectado",
+        statusDisconnected: "💔 Desconectado, reconectando...",
         statusSolo: "💖 Modo en el mismo dispositivo",
         toastAudioOn: "🔊 Sonido activado",
         toastAudioOff: "🔇 Silenciado",
         toastCopied: "📋 ¡Enlace íntimo copiado! Envíalo a tu pareja.",
+        toastInvalidCode: "⚠️ Introduce un código válido de 6 dígitos",
+        toastBrokerFail: "⚠️ Ruta lenta, cambiando al servidor de respaldo...",
+        toastNetError: "❌ No se pudo conectar al servidor. Revisa tu conexión.",
+        toastOpponentDone: "✨ ¡Tu pareja confirmó el reto! Listo para la siguiente ronda.",
         toastHeartbeatSent: "💓 ¡Has enviado un pulso de latido a tu pareja!",
         toastHeartbeatRecv: "💓 ¡Siente la pasión! %name% te ha enviado un latido.",
-        bannerBetting: "✨ Elige tus fichas de pasión y reparte las cartas ✨",
+        bannerBetting: "✨ Elige tus fichas y cualquiera puede repartir ✨",
         bannerMyTurn: "🎲 Es tu turno: Elige 【Pedir Carta】 o 【Plantarse】",
         bannerOppTurn: "⏳ Esperando a que %name% juegue...",
         bannerBust: "💥 ¡Te has pasado de 21 puntos!",
+        bannerOppBust: "🎉 ¡%name% se ha pasado de 21! ¡Ganaste!",
         bannerBlackjackWin: "👑 ¡BLACKJACK REAL! ¡Has ganado el PODER ABSOLUTO!",
         bannerBlackjackLose: "👑 ¡%name% ha conseguido un BLACKJACK REAL!",
         bannerWin: "🎉 ¡Has ganado con %my% puntos frente a %opp% puntos!",
@@ -1513,7 +1525,7 @@
             <div class="tut-icon-box">📱</div>
             <div class="tut-content">
               <h3>1. Conexión Íntima a Distancia</h3>
-              <p>El anfitrión pulsa <strong>"Crear Nido de Amor"</strong> y copia el enlace íntimo para enviárselo a su pareja. Ambos conectan de inmediato por WebRTC en su móvil. ¡Recomendamos tener la videollamada o llamada encendida!</p>
+              <p>El anfitrión pulsa <strong>"Crear Nido de Amor"</strong> y copia el enlace íntimo para enviárselo a su pareja. Ambos conectan de inmediato mediante sincronización segura en la nube (funciona incluso con 4G/5G entre España y Taiwán). ¡Recomendamos tener la videollamada o llamada encendida!</p>
             </div>
           </div>
           <div class="tutorial-step-card">
@@ -1769,15 +1781,26 @@
     const SUITS = ['♠', '♥', '♦', '♣'];
     const VALUES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
+    const MQTT_BROKERS = [
+      { name: 'EMQX', url: 'wss://broker.emqx.io:8084/mqtt' },
+      { name: 'HiveMQ', url: 'wss://broker.hivemq.com:8884/mqtt' }
+    ];
+
     const state = {
       lang: 'zh', // 'zh' or 'es'
       isRemote: false,
       isHost: false,
-      peer: null,
-      conn: null,
-      myId: '',
+      mqttClient: null,
+      brokerIndex: 0,
+      clientId: 'u_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36),
       roomCode: '',
-      
+      roomTopic: '',
+      oppClientId: '',
+      presenceTimer: null,
+      connectTimeoutTimer: null,
+      remoteReady: false,
+      gameTableOpen: false,
+
       // Players profile
       myNickname: '達令',
       myAvatar: '👑',
@@ -1797,7 +1820,11 @@
       oppHand: [],
       gamePhase: 'betting',
       roundTurn: 'my',
+      isRoundStarter: false,
       dealerIsMe: false,
+      pendingStrip: false,
+      pendingStripIsMe: false,
+      stripAppliedThisRound: false,
     };
 
     // DOM Elements
@@ -1906,6 +1933,17 @@
       } else if (document.getElementById('player-nickname').value === 'Cariño' && lang === 'zh') {
         document.getElementById('player-nickname').value = '達令';
         state.myNickname = '達令';
+      }
+
+      if (state.gamePhase === 'betting') {
+        gameBanner.textContent = dict.bannerBetting;
+      }
+      if (!state.gameTableOpen && !state.roomCode) {
+        netStatusText.textContent = dict.statusOffline;
+      } else if (state.remoteReady) {
+        netStatusText.textContent = dict.statusConnected;
+      } else if (!state.isRemote && state.gameTableOpen) {
+        netStatusText.textContent = dict.statusSolo;
       }
 
       updateUI();
@@ -2036,8 +2074,11 @@
 
     /* Start a new round */
     function startRound() {
+      if (state.gamePhase !== 'betting') return;
       const dict = I18N[state.lang];
       sound.playChip();
+      state.stripAppliedThisRound = false;
+      state.isRoundStarter = true;
       state.deck = createDeck();
       state.myHand = [];
       state.oppHand = [];
@@ -2053,24 +2094,30 @@
       state.myHand.push(state.deck.pop());
       state.oppHand.push(state.deck.pop());
 
+      const myScore = calculateHandScore(state.myHand);
+      const oppScore = calculateHandScore(state.oppHand);
+      const hasNatural21 = (myScore === 21 || oppScore === 21);
+      if (hasNatural21) {
+        state.roundTurn = 'resolving';
+      }
+
       gameBanner.textContent = dict.bannerMyTurn;
       updateUI();
 
-      const myScore = calculateHandScore(state.myHand);
-      const oppScore = calculateHandScore(state.oppHand);
-
-      if (myScore === 21 || oppScore === 21) {
-        setTimeout(resolveShowdown, 800);
-      }
-
-      if (state.isRemote && state.conn) {
-        state.conn.send({
+      if (state.isRemote) {
+        sendRemote({
           type: 'START_ROUND',
           deck: state.deck,
-          myHand: state.myHand,
-          oppHand: state.oppHand,
-          bet: state.currentBet
+          starterHand: state.myHand,
+          otherHand: state.oppHand,
+          bet: state.currentBet,
+          starterChips: state.myChips,
+          otherChips: state.oppChips
         });
+      }
+
+      if (hasNatural21) {
+        setTimeout(() => resolveShowdown(true), 900);
       }
     }
 
@@ -2081,49 +2128,77 @@
       const card = state.deck.pop();
       state.myHand.push(card);
       const score = calculateHandScore(state.myHand);
-      updateUI();
 
       if (score > 21) {
+        state.roundTurn = 'resolving';
+        updateUI();
         sound.playBust();
         gameBanner.textContent = dict.bannerBust;
-        setTimeout(() => { resolveShowdown(); }, 1000);
-      } else if (score === 21) {
-        actionStand();
-      }
-
-      if (state.isRemote && state.conn) {
-        state.conn.send({
-          type: 'ACTION_HIT',
-          card: card,
-          myHand: state.myHand
-        });
+        if (state.isRemote) {
+          sendRemote({ type: 'PLAYER_HIT', myHand: state.myHand, deck: state.deck });
+        }
+        setTimeout(() => { resolveShowdown(true); }, 900);
+      } else {
+        updateUI();
+        if (state.isRemote) {
+          sendRemote({ type: 'PLAYER_HIT', myHand: state.myHand, deck: state.deck });
+        }
+        if (score === 21) {
+          actionStand();
+        }
       }
     }
 
     function actionStand() {
-      if (state.roundTurn !== 'my') return;
+      if (state.roundTurn !== 'my' || state.gamePhase !== 'player_turn') return;
       const dict = I18N[state.lang];
       sound.playChip();
-      state.roundTurn = 'opp';
-      gameBanner.textContent = dict.bannerOppTurn.replace('%name%', state.oppNickname);
-      updateUI();
 
-      if (state.isRemote && state.conn) {
-        state.conn.send({
-          type: 'ACTION_STAND',
-          myHand: state.myHand
+      if (!state.isRemote) {
+        state.roundTurn = 'opp';
+        gameBanner.textContent = dict.bannerOppTurn.replace('%name%', state.oppNickname);
+        updateUI();
+        setTimeout(simulateOpponentTurn, 800);
+        return;
+      }
+
+      if (state.isRoundStarter) {
+        // Player 1 finished, pass turn to Player 2
+        state.roundTurn = 'opp';
+        gameBanner.textContent = dict.bannerOppTurn.replace('%name%', state.oppNickname);
+        updateUI();
+        sendRemote({
+          type: 'TURN_PASS',
+          myHand: state.myHand,
+          deck: state.deck
         });
       } else {
-        setTimeout(simulateOpponentTurn, 800);
+        // Player 2 finished, resolve round and broadcast
+        state.roundTurn = 'resolving';
+        updateUI();
+        resolveShowdown(true);
       }
     }
 
     function actionDouble() {
-      if (state.myHand.length !== 2) return;
+      if (state.roundTurn !== 'my' || state.gamePhase !== 'player_turn' || state.myHand.length !== 2) return;
+      const extraBet = state.currentBet;
       state.currentBet *= 2;
+      state.myChips = Math.max(0, state.myChips - extraBet);
+      state.oppChips = Math.max(0, state.oppChips - extraBet);
       currentBetDisplay.textContent = state.currentBet;
+
+      if (state.isRemote) {
+        sendRemote({
+          type: 'DOUBLE_BET',
+          bet: state.currentBet,
+          actorChips: state.myChips,
+          otherChips: state.oppChips
+        });
+      }
+
       actionHit();
-      if (calculateHandScore(state.myHand) <= 21) {
+      if (state.roundTurn === 'my' && state.gamePhase === 'player_turn') {
         actionStand();
       }
     }
@@ -2135,80 +2210,128 @@
         state.oppHand.push(state.deck.pop());
         score = calculateHandScore(state.oppHand);
       }
-      setTimeout(resolveShowdown, 600);
+      setTimeout(() => resolveShowdown(true), 600);
     }
 
-    function resolveShowdown() {
+    function resolveShowdown(isResolver = true, remotePayload = null) {
       const dict = I18N[state.lang];
       state.gamePhase = 'round_end';
+
+      let result = '';
+      let isBlackjack = false;
+      let isOppBlackjack = false;
+      let isStrip = false;
+      let dareIdx = 0;
+
+      if (remotePayload) {
+        state.oppHand = remotePayload.senderHand;
+        state.myHand = remotePayload.receiverHand;
+        state.oppChips = remotePayload.senderChips;
+        state.myChips = remotePayload.receiverChips;
+        state.currentBet = remotePayload.bet;
+        currentBetDisplay.textContent = state.currentBet;
+
+        isBlackjack = remotePayload.isReceiverBlackjack;
+        isOppBlackjack = remotePayload.isSenderBlackjack;
+        isStrip = remotePayload.isStrip;
+        dareIdx = remotePayload.dareIdx;
+
+        if (remotePayload.winner === 'receiver') result = 'my_win';
+        else if (remotePayload.winner === 'sender') result = 'opp_win';
+        else result = 'tie';
+      } else {
+        const myScore = calculateHandScore(state.myHand);
+        const oppScore = calculateHandScore(state.oppHand);
+        isBlackjack = (myScore === 21 && state.myHand.length === 2);
+        isOppBlackjack = (oppScore === 21 && state.oppHand.length === 2);
+
+        if (myScore > 21 && oppScore > 21) result = 'tie';
+        else if (myScore > 21) result = 'opp_win';
+        else if (oppScore > 21) result = 'my_win';
+        else if (isBlackjack && !isOppBlackjack) result = 'my_win';
+        else if (isOppBlackjack && !isBlackjack) result = 'opp_win';
+        else if (myScore > oppScore) result = 'my_win';
+        else if (oppScore > myScore) result = 'opp_win';
+        else result = 'tie';
+
+        if (result === 'my_win') {
+          state.myChips += state.currentBet * 2;
+        } else if (result === 'opp_win') {
+          state.oppChips += state.currentBet * 2;
+        } else {
+          state.myChips += state.currentBet;
+          state.oppChips += state.currentBet;
+        }
+
+        isStrip = Math.random() < 0.12;
+        dareIdx = Math.floor(Math.random() * 4);
+
+        if (isResolver && state.isRemote) {
+          sendRemote({
+            type: 'SHOWDOWN',
+            winner: result === 'my_win' ? 'sender' : (result === 'opp_win' ? 'receiver' : 'tie'),
+            senderHand: state.myHand,
+            receiverHand: state.oppHand,
+            senderChips: state.myChips,
+            receiverChips: state.oppChips,
+            isSenderBlackjack: isBlackjack,
+            isReceiverBlackjack: isOppBlackjack,
+            isStrip: isStrip,
+            dareIdx: dareIdx,
+            bet: state.currentBet
+          });
+        }
+      }
+
       const myScore = calculateHandScore(state.myHand);
       const oppScore = calculateHandScore(state.oppHand);
       updateUI();
 
-      let result = '';
-      let isBlackjack = (myScore === 21 && state.myHand.length === 2);
-      let isOppBlackjack = (oppScore === 21 && state.oppHand.length === 2);
-
       if (myScore > 21 && oppScore > 21) {
-        result = 'tie';
         gameBanner.textContent = dict.bannerBothBust;
       } else if (myScore > 21) {
-        result = 'opp_win';
         gameBanner.textContent = dict.bannerBust;
       } else if (oppScore > 21) {
-        result = 'my_win';
-        gameBanner.textContent = dict.bannerWin.replace('%my%', myScore).replace('%opp%', oppScore);
+        gameBanner.textContent = dict.bannerOppBust.replace('%name%', state.oppNickname);
       } else if (isBlackjack && !isOppBlackjack) {
-        result = 'my_win';
         gameBanner.textContent = dict.bannerBlackjackWin;
       } else if (isOppBlackjack && !isBlackjack) {
-        result = 'opp_win';
         gameBanner.textContent = dict.bannerBlackjackLose.replace('%name%', state.oppNickname);
-      } else if (myScore > oppScore) {
-        result = 'my_win';
+      } else if (result === 'my_win') {
         gameBanner.textContent = dict.bannerWin.replace('%my%', myScore).replace('%opp%', oppScore);
-      } else if (oppScore > myScore) {
-        result = 'opp_win';
+      } else if (result === 'opp_win') {
         gameBanner.textContent = dict.bannerLose.replace('%name%', state.oppNickname).replace('%opp%', oppScore).replace('%my%', myScore);
       } else {
-        result = 'tie';
         gameBanner.textContent = dict.bannerTie.replace('%score%', myScore);
       }
 
-            if (result === 'my_win') {
+      if (result === 'my_win') {
         sound.playWin();
         if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
-        state.myChips += state.currentBet * 2;
-        updateUI();
-        if (checkBankruptcy()) return;
-        setTimeout(() => { triggerDareModal(false, isBlackjack); }, 1200);
+        if (checkBankruptcy(true)) return;
+        setTimeout(() => { triggerDareModal(false, isBlackjack, isStrip, dareIdx); }, 1100);
       } else if (result === 'opp_win') {
         sound.playBust();
-        state.oppChips += state.currentBet * 2;
-        updateUI();
-        if (checkBankruptcy()) return;
-        setTimeout(() => { triggerDareModal(true, isOppBlackjack); }, 1200);
+        if (checkBankruptcy(true)) return;
+        setTimeout(() => { triggerDareModal(true, isOppBlackjack, isStrip, dareIdx); }, 1100);
       } else {
-        state.myChips += state.currentBet;
-        state.oppChips += state.currentBet;
-        updateUI();
-        setTimeout(resetForNextBet, 2500);
+        setTimeout(resetForNextBet, 2200);
       }
     }
 
     function resetForNextBet() {
       const dict = I18N[state.lang];
       state.gamePhase = 'betting';
+      state.roundTurn = 'my';
       gameBanner.textContent = dict.bannerResetNext;
       updateUI();
     }
 
-        function getDareForBet(bet, isClimax) {
+    function getDareForBet(bet, isClimax, forcedStrip = null, forcedIdx = null) {
       const daresObj = DARES[state.lang];
       if (isClimax) return daresObj.climax;
 
-      // 每次遊戲都有低機率抽到「褪去一件衣物裝備」(約 12% 驚喜機率，比常規 4 個各 25% 的選項更低)
-      const isStripSurprise = Math.random() < 0.12;
+      const isStripSurprise = (forcedStrip !== null) ? forcedStrip : (Math.random() < 0.12);
       if (isStripSurprise) {
         return {
           isStrip: true,
@@ -2224,13 +2347,16 @@
       else if (bet <= 100) pool = daresObj.tier100;
       else if (bet <= 250) pool = daresObj.tier250;
       else pool = daresObj.tier500;
-      return pool[Math.floor(Math.random() * pool.length)];
+      const idx = (forcedIdx !== null && forcedIdx >= 0 && forcedIdx < pool.length)
+        ? forcedIdx
+        : Math.floor(Math.random() * pool.length);
+      return pool[idx];
     }
 
-    function checkBankruptcy() {
+    function checkBankruptcy(skipRemoteBroadcast = false) {
       if (state.myChips <= 0 || state.oppChips <= 0) {
         const iAmBankrupt = (state.myChips <= 0);
-        showBankruptcyModal(iAmBankrupt);
+        showBankruptcyModal(iAmBankrupt, skipRemoteBroadcast);
         return true;
       }
       return false;
@@ -2247,8 +2373,8 @@
       const content = document.getElementById('bankrupt-content');
       const btnAccept = document.getElementById('btn-accept-bankrupt');
 
-      if (!isRemoteCall && state.isRemote && state.conn) {
-        state.conn.send({
+      if (!isRemoteCall && state.isRemote) {
+        sendRemote({
           type: 'BANKRUPTCY',
           iAmBankrupt: !iAmBankrupt
         });
@@ -2313,10 +2439,10 @@
       modal.style.display = 'flex';
     }
 
-    function triggerDareModal(iAmLoser, isClimax) {
+    function triggerDareModal(iAmLoser, isClimax, forcedStrip = null, forcedIdx = null) {
       sound.playHeartbeat();
       const dict = I18N[state.lang];
-      const dareObj = getDareForBet(state.currentBet, isClimax);
+      const dareObj = getDareForBet(state.currentBet, isClimax, forcedStrip, forcedIdx);
 
       state.pendingStrip = !!dareObj.isStrip;
       state.pendingStripIsMe = iAmLoser;
@@ -2354,10 +2480,9 @@
       }
       updateUI();
 
-      if (state.isRemote && state.conn) {
-        state.conn.send({
+      if (state.isRemote) {
+        sendRemote({
           type: 'STRIP_UPDATE',
-          isMe: !isMe,
           myWear: state.myWear,
           oppWear: state.oppWear
         });
@@ -2371,13 +2496,12 @@
       setTimeout(() => document.body.classList.remove('screen-shake'), 600);
       showToast(dict.toastHeartbeatSent);
 
-      if (state.isRemote && state.conn) {
-        state.conn.send({ type: 'HEARTBEAT' });
+      if (state.isRemote) {
+        sendRemote({ type: 'HEARTBEAT' });
       }
     }
 
     function sendFlirt(type) {
-      const dict = I18N[state.lang];
       let msg = "";
       if (state.lang === 'es') {
         if (type === 'kiss') msg = "💋 ¡Te mando un beso ardiente a distancia!";
@@ -2392,107 +2516,280 @@
       sound.playWin();
       showToast(msg);
 
-      if (state.isRemote && state.conn) {
-        state.conn.send({ type: 'FLIRT', text: msg });
+      if (state.isRemote) {
+        sendRemote({ type: 'FLIRT', text: msg });
       }
     }
 
     /* =====================================================================
-       5. PEERJS REMOTE CONNECTION
+       5. CROSS-CONTINENT CLOUD RELAY (MQTT OVER WSS - ZERO NAT ISSUES)
        ===================================================================== */
-    function initPeer(asHost = false) {
+    function cleanupConnection() {
+      if (state.presenceTimer) {
+        clearInterval(state.presenceTimer);
+        state.presenceTimer = null;
+      }
+      if (state.connectTimeoutTimer) {
+        clearTimeout(state.connectTimeoutTimer);
+        state.connectTimeoutTimer = null;
+      }
+      if (state.mqttClient) {
+        try { state.mqttClient.end(true); } catch (e) {}
+        state.mqttClient = null;
+      }
+    }
+
+    function publishRaw(payload) {
+      if (!state.mqttClient || !state.mqttClient.connected || !state.roomTopic) return;
+      const msg = Object.assign({}, payload, {
+        sender: state.clientId,
+        ts: Date.now()
+      });
+      state.mqttClient.publish(state.roomTopic, JSON.stringify(msg), { qos: 1 });
+    }
+
+    function sendRemote(payload) {
+      if (!state.isRemote) return;
+      publishRaw(payload);
+    }
+
+    function enterGameTable() {
       const dict = I18N[state.lang];
+      state.isRemote = true;
+      state.gameTableOpen = true;
+      netDot.className = 'status-dot connected';
+      netStatusText.textContent = dict.statusConnected;
+      lobbyPanel.style.display = 'none';
+      gameTable.style.display = 'flex';
+      if (state.gamePhase === 'betting') {
+        gameBanner.textContent = dict.bannerBetting;
+      }
+      updateUI();
+    }
+
+    function connectToRoom(roomCode, asHost = false, brokerIdx = 0) {
+      const dict = I18N[state.lang];
+      cleanupConnection();
+
+      if (typeof mqtt === 'undefined') {
+        showToast(dict.toastNetError);
+        return;
+      }
+
+      state.isHost = asHost;
+      state.roomCode = roomCode;
+      state.brokerIndex = brokerIdx;
+      state.roomTopic = 'midnight-velvet-21/v2/room/' + roomCode;
+      state.remoteReady = false;
+      state.oppClientId = '';
+
       netBadge.style.display = 'inline-flex';
       netDot.className = 'status-dot waiting';
       netStatusText.textContent = dict.statusConnecting;
 
-      const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
-      const peerId = 'mn21-' + randomCode;
+      if (asHost) {
+        displayRoomCode.textContent = roomCode;
+        roomShareBox.style.display = 'block';
+        roomJoinBox.style.display = 'none';
+      }
 
-      state.peer = new Peer(peerId, { debug: 1 });
+      const broker = MQTT_BROKERS[brokerIdx] || MQTT_BROKERS[0];
+      const client = mqtt.connect(broker.url, {
+        clientId: 'mv21_' + state.clientId + '_' + Math.random().toString(36).slice(2, 6),
+        clean: true,
+        connectTimeout: 8000,
+        reconnectPeriod: 2000,
+        keepalive: 25
+      });
+      state.mqttClient = client;
 
-      state.peer.on('open', (id) => {
-        state.myId = id;
-        state.roomCode = randomCode;
-        if (asHost) {
-          state.isHost = true;
-          displayRoomCode.textContent = randomCode;
-          roomShareBox.style.display = 'block';
-          roomJoinBox.style.display = 'none';
-          netStatusText.textContent = dict.statusRoomWaiting.replace('%code%', randomCode);
+      state.connectTimeoutTimer = setTimeout(() => {
+        if (!client.connected) {
+          if (brokerIdx + 1 < MQTT_BROKERS.length) {
+            showToast(dict.toastBrokerFail);
+            connectToRoom(roomCode, asHost, brokerIdx + 1);
+          } else {
+            netDot.className = 'status-dot';
+            netStatusText.textContent = dict.statusDisconnected;
+            showToast(dict.toastNetError);
+          }
+        }
+      }, 8500);
+
+      client.on('connect', () => {
+        if (state.connectTimeoutTimer) {
+          clearTimeout(state.connectTimeoutTimer);
+          state.connectTimeoutTimer = null;
+        }
+        client.subscribe(state.roomTopic, { qos: 1 }, (err) => {
+          if (err) {
+            showToast(dict.toastNetError);
+            return;
+          }
+          if (state.remoteReady) {
+            netDot.className = 'status-dot connected';
+            netStatusText.textContent = dict.statusConnected;
+            publishRaw({
+              type: 'PROFILE_SYNC',
+              nickname: state.myNickname,
+              avatar: state.myAvatar
+            });
+          } else {
+            if (asHost) {
+              netStatusText.textContent = dict.statusRoomWaiting.replace('%code%', roomCode);
+            }
+            const sendPresence = () => {
+              if (!state.remoteReady && client.connected) {
+                publishRaw({
+                  type: 'PRESENCE',
+                  role: asHost ? 'host' : 'guest',
+                  nickname: state.myNickname,
+                  avatar: state.myAvatar
+                });
+              }
+            };
+            sendPresence();
+            if (state.presenceTimer) clearInterval(state.presenceTimer);
+            state.presenceTimer = setInterval(sendPresence, 2000);
+          }
+        });
+      });
+
+      client.on('reconnect', () => {
+        netDot.className = 'status-dot waiting';
+        netStatusText.textContent = dict.statusReconnecting;
+      });
+
+      client.on('offline', () => {
+        if (state.remoteReady) {
+          netDot.className = 'status-dot';
+          netStatusText.textContent = dict.statusDisconnected;
         }
       });
 
-      state.peer.on('connection', (conn) => {
-        state.conn = conn;
-        setupConnectionEvents(conn);
+      client.on('error', (err) => {
+        console.error('MQTT error:', err);
       });
 
-      state.peer.on('error', (err) => {
-        console.error("Peer error:", err);
-      });
-    }
-
-    function setupConnectionEvents(conn) {
-      const dict = I18N[state.lang];
-      conn.on('open', () => {
-        state.isRemote = true;
-        netDot.className = 'status-dot connected';
-        netStatusText.textContent = dict.statusConnected;
-        showToast(dict.statusConnected);
-
-        conn.send({
-          type: 'PROFILE_SYNC',
-          nickname: state.myNickname,
-          avatar: state.myAvatar
-        });
-
-        lobbyPanel.style.display = 'none';
-        gameTable.style.display = 'flex';
-        updateUI();
-      });
-
-      conn.on('data', (data) => {
+      client.on('message', (topic, message) => {
+        let data;
+        try {
+          data = JSON.parse(message.toString());
+        } catch (e) {
+          return;
+        }
+        if (!data || data.sender === state.clientId) return;
         handleRemoteMessage(data);
-      });
-
-      conn.on('close', () => {
-        netDot.className = 'status-dot';
-        netStatusText.textContent = dict.statusDisconnected;
-        showToast(dict.statusDisconnected);
       });
     }
 
     function handleRemoteMessage(data) {
       const dict = I18N[state.lang];
       switch (data.type) {
-        case 'PROFILE_SYNC':
-          state.oppNickname = data.nickname;
-          state.oppAvatar = data.avatar;
+        case 'PRESENCE':
+        case 'PRESENCE_ACK':
+          state.oppClientId = data.sender;
+          if (data.nickname) state.oppNickname = data.nickname;
+          if (data.avatar) state.oppAvatar = data.avatar;
+
+          if (!state.remoteReady) {
+            state.remoteReady = true;
+            if (state.presenceTimer) {
+              clearInterval(state.presenceTimer);
+              state.presenceTimer = null;
+            }
+            publishRaw({
+              type: 'PRESENCE_ACK',
+              role: state.isHost ? 'host' : 'guest',
+              nickname: state.myNickname,
+              avatar: state.myAvatar
+            });
+            showToast(dict.statusConnected);
+            enterGameTable();
+          } else if (data.type === 'PRESENCE' && state.gameTableOpen) {
+            // Partner reconnected after refresh/sleep; resync table state
+            publishRaw({
+              type: 'PRESENCE_ACK',
+              nickname: state.myNickname,
+              avatar: state.myAvatar
+            });
+            sendRemote({
+              type: 'STATE_SYNC',
+              oppChips: state.myChips,
+              myChips: state.oppChips,
+              oppWear: state.myWear,
+              myWear: state.oppWear,
+              currentBet: state.currentBet
+            });
+          }
           updateUI();
+          break;
+        case 'PROFILE_SYNC':
+          if (data.nickname) state.oppNickname = data.nickname;
+          if (data.avatar) state.oppAvatar = data.avatar;
+          updateUI();
+          break;
+        case 'STATE_SYNC':
+          state.myChips = data.myChips;
+          state.oppChips = data.oppChips;
+          state.myWear = data.myWear;
+          state.oppWear = data.oppWear;
+          state.currentBet = data.currentBet;
+          currentBetDisplay.textContent = state.currentBet;
+          updateUI();
+          break;
+        case 'SET_BET':
+          sound.playChip();
+          state.currentBet = data.bet;
+          currentBetDisplay.textContent = state.currentBet;
           break;
         case 'START_ROUND':
           sound.playChip();
+          state.stripAppliedThisRound = false;
+          state.isRoundStarter = false;
           state.deck = data.deck;
-          state.oppHand = data.myHand;
-          state.myHand = data.oppHand;
+          state.oppHand = data.starterHand;
+          state.myHand = data.otherHand;
           state.currentBet = data.bet;
+          currentBetDisplay.textContent = state.currentBet;
+          state.oppChips = data.starterChips;
+          state.myChips = data.otherChips;
           state.gamePhase = 'player_turn';
           state.roundTurn = 'opp';
           gameBanner.textContent = dict.bannerOppTurn.replace('%name%', state.oppNickname);
           updateUI();
           break;
-        case 'ACTION_HIT':
-          sound.playCard();
-          state.oppHand = data.myHand;
+        case 'DOUBLE_BET':
+          sound.playChip();
+          state.currentBet = data.bet;
+          state.oppChips = data.actorChips;
+          state.myChips = data.otherChips;
+          currentBetDisplay.textContent = state.currentBet;
           updateUI();
           break;
-        case 'ACTION_STAND':
+        case 'PLAYER_HIT':
+          sound.playCard();
+          state.oppHand = data.myHand;
+          if (data.deck) state.deck = data.deck;
+          updateUI();
+          break;
+        case 'TURN_PASS':
           sound.playChip();
           state.oppHand = data.myHand;
+          if (data.deck) state.deck = data.deck;
           state.roundTurn = 'my';
           gameBanner.textContent = dict.bannerMyTurn;
           updateUI();
+          break;
+        case 'SHOWDOWN':
+          resolveShowdown(false, data);
+          break;
+        case 'DARE_DONE':
+          dareModal.style.display = 'none';
+          if (state.gamePhase !== 'betting') {
+            resetForNextBet();
+          }
+          showToast(dict.toastOpponentDone);
           break;
         case 'STRIP_UPDATE':
           state.myWear = data.oppWear;
@@ -2528,6 +2825,29 @@
        6. UI EVENT LISTENERS
        ===================================================================== */
     document.addEventListener('DOMContentLoaded', () => {
+      let urlBrokerIdx = 0;
+
+      // Auto-reconnect / ping when returning from LINE/WhatsApp on mobile
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.mqttClient && state.roomTopic) {
+          if (!state.mqttClient.connected) {
+            try { state.mqttClient.reconnect(); } catch (e) {}
+          } else if (!state.remoteReady) {
+            publishRaw({
+              type: 'PRESENCE',
+              role: state.isHost ? 'host' : 'guest',
+              nickname: state.myNickname,
+              avatar: state.myAvatar
+            });
+          } else {
+            publishRaw({
+              type: 'PROFILE_SYNC',
+              nickname: state.myNickname,
+              avatar: state.myAvatar
+            });
+          }
+        }
+      });
 
       // Language Switcher Events
       document.querySelectorAll('.lang-opt').forEach(opt => {
@@ -2581,7 +2901,8 @@
 
       // Create Room (Host)
       document.getElementById('btn-create-room').addEventListener('click', () => {
-        initPeer(true);
+        const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
+        connectToRoom(randomCode, true, 0);
       });
 
       // Join Room Prompt
@@ -2592,27 +2913,20 @@
 
       // Join Confirm
       document.getElementById('btn-confirm-join').addEventListener('click', () => {
-        const code = document.getElementById('input-join-code').value.trim();
-        if (!code || code.length < 5) return;
-
-        const dict = I18N[state.lang];
-        netBadge.style.display = 'inline-flex';
-        netDot.className = 'status-dot waiting';
-        netStatusText.textContent = dict.statusConnecting;
-
-        state.peer = new Peer({ debug: 1 });
-        state.peer.on('open', () => {
-          const targetPeerId = 'mn21-' + code;
-          const conn = state.peer.connect(targetPeerId);
-          state.conn = conn;
-          setupConnectionEvents(conn);
-        });
+        const rawCode = document.getElementById('input-join-code').value || '';
+        const code = rawCode.replace(/\s+/g, '');
+        if (!code || code.length < 5) {
+          showToast(I18N[state.lang].toastInvalidCode);
+          return;
+        }
+        connectToRoom(code, false, urlBrokerIdx);
       });
 
       // Copy invite link
       document.getElementById('btn-copy-link').addEventListener('click', () => {
         const url = new URL(window.location.href);
         url.searchParams.set('room', state.roomCode);
+        url.searchParams.set('b', String(state.brokerIndex));
         url.searchParams.set('lang', state.lang);
         navigator.clipboard.writeText(url.toString()).then(() => {
           showToast(I18N[state.lang].toastCopied);
@@ -2623,7 +2937,10 @@
 
       // Solo Mode
       document.getElementById('btn-solo-mode').addEventListener('click', () => {
+        cleanupConnection();
         state.isRemote = false;
+        state.remoteReady = false;
+        state.gameTableOpen = true;
         state.oppNickname = state.lang === 'es' ? 'Mi Amor' : '小妖精';
         state.oppAvatar = '💋';
         netStatusText.textContent = I18N[state.lang].statusSolo;
@@ -2637,12 +2954,15 @@
       document.querySelectorAll('.chip-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           sound.playChip();
-          state.currentBet = parseInt(btn.dataset.bet);
+          state.currentBet = parseInt(btn.dataset.bet, 10);
           currentBetDisplay.textContent = state.currentBet;
+          if (state.isRemote) {
+            sendRemote({ type: 'SET_BET', bet: state.currentBet });
+          }
         });
       });
 
-            // Bankruptcy modal button listeners
+      // Bankruptcy modal button listeners
       document.getElementById('btn-accept-bankrupt').addEventListener('click', () => {
         document.getElementById('bankruptcy-modal').style.display = 'none';
         showToast(state.lang === 'es' ? "💋 ¡Momento de pasión comenzado!" : "💋 終極壞壞時間開始～！");
@@ -2655,8 +2975,8 @@
         state.myWear = [true, true, true, true];
         state.oppWear = [true, true, true, true];
         resetForNextBet();
-        if (state.isRemote && state.conn) {
-          state.conn.send({ type: 'RESTART_GAME' });
+        if (state.isRemote) {
+          sendRemote({ type: 'RESTART_GAME' });
         }
         showToast(state.lang === 'es' ? "🔄 1500 fichas recargadas para una nueva noche" : "🔄 已重新充值 1500 籌碼，開啟新夜晚！");
       });
@@ -2677,11 +2997,15 @@
       document.getElementById('btn-complete-dare').addEventListener('click', () => {
         dareModal.style.display = 'none';
         sound.playWin();
-        if (state.pendingStrip) {
+        if (state.pendingStrip && !state.stripAppliedThisRound) {
+          state.stripAppliedThisRound = true;
           stripOneLayer(state.pendingStripIsMe);
           state.pendingStrip = false;
         }
         resetForNextBet();
+        if (state.isRemote) {
+          sendRemote({ type: 'DARE_DONE' });
+        }
       });
 
       // Initial Language Check from URL (e.g. ?lang=es)
@@ -2693,10 +3017,18 @@
         setLanguage('zh');
       }
 
+      const bParam = urlParams.get('b');
+      if (bParam !== null && !isNaN(parseInt(bParam, 10))) {
+        const parsed = parseInt(bParam, 10);
+        if (parsed >= 0 && parsed < MQTT_BROKERS.length) {
+          urlBrokerIdx = parsed;
+        }
+      }
+
       // Room Param check
       const roomParam = urlParams.get('room');
       if (roomParam) {
-        document.getElementById('input-join-code').value = roomParam;
+        document.getElementById('input-join-code').value = roomParam.trim();
         roomJoinBox.style.display = 'block';
         showToast(state.lang === 'es' ? "✨ ¡Código de sala detectado! Pulsa entrar." : "✨ 已自動帶入邀請代碼，點擊進入房間！");
       }
